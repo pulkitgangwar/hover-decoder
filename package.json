@@ -3,8 +3,9 @@
   "displayName": "Hover Decoder",
   "description": "Hover over a Unix timestamp, cron expression, JWT or base64 string to see what it means. Everything is decoded locally.",
   "version": "0.1.0",
-  "publisher": "local-dev",
+  "publisher": "pulkitgangwar",
   "license": "MIT",
+  "icon": "images/icon.png",
   "repository": {
     "type": "git",
     "url": "https://github.com/pulkitgangwar/hover-decoder.git"
