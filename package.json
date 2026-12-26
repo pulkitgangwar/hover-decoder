@@ -1,0 +1,101 @@
+{
+  "name": "hover-decoder",
+  "displayName": "Hover Decoder",
+  "description": "Hover over a Unix timestamp, cron expression, JWT or base64 string to see what it means. Everything is decoded locally.",
+  "version": "0.1.0",
+  "publisher": "local-dev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pulkitgangwar/hover-decoder.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pulkitgangwar/hover-decoder/issues"
+  },
+  "homepage": "https://github.com/pulkitgangwar/hover-decoder#readme",
+  "private": true,
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "timestamp",
+    "cron",
+    "jwt",
+    "base64",
+    "decode",
+    "hover"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "hoverDecoder.copy",
+        "title": "Copy Decoded Value",
+        "category": "Hover Decoder"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "hoverDecoder.copy",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Hover Decoder",
+      "properties": {
+        "hoverDecoder.timestamp.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Decode Unix timestamps in seconds, milliseconds, microseconds or nanoseconds."
+        },
+        "hoverDecoder.cron.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Explain cron expressions."
+        },
+        "hoverDecoder.jwt.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Decode JSON Web Tokens."
+        },
+        "hoverDecoder.base64.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Decode base64 and base64url strings."
+        },
+        "hoverDecoder.cron.timezone": {
+          "type": "string",
+          "default": "UTC",
+          "description": "Time zone that cron schedules run in: \"UTC\", \"local\", or an IANA name such as \"Asia/Kolkata\". Most hosted schedulers, including GitHub Actions, use UTC."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --platform=node --format=cjs --target=node20 --external:vscode --outfile=dist/extension.js --minify",
+    "watch": "npm run build -- --watch --sourcemap",
+    "check": "tsc",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test 'test/*.test.ts'",
+    "test:integration": "npm run build && node test/integration/launch.mjs",
+    "vscode:prepublish": "npm run check && npm run build",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "^1.90.0",
+    "@vscode/test-electron": "^4.0.0",
+    "@vscode/vsce": "^4.1.1",
+    "cron-parser": "^5.12.0",
+    "cronstrue": "^3.71.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}
